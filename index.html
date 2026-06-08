@@ -1,0 +1,14 @@
+
+<!DOCTYPE html>
+<html><body>
+<h1>Admin Dashboard</h1>
+<button onclick="createGame()">Create Game</button>
+<div id="out"></div>
+<script>
+async function createGame(){
+ const r=await fetch('/api/create-game',{method:'POST'});
+ const d=await r.json();
+ out.innerHTML=`Game ID: ${d.gameId}<br>Invite Link: ${location.origin}${d.link}`;
+}
+</script>
+</body></html>

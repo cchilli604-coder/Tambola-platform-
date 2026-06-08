@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+<h1>Join Tambola</h1>
+<input id="name" placeholder="Your Name">
+<button onclick="book()">Book My Ticket</button>
+<pre id="ticket"></pre>
+<h2 id="current"></h2>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const gameId=new URLSearchParams(location.search).get('game');
+const socket=io();
+socket.emit('joinGame',gameId);
+
+async function book(){
+ const name=document.getElementById('name').value;
+ const r=await fetch('/api/book-ticket',{
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({gameId,name})
+ });
+ const d=await r.json();
+ ticket.textContent='Your Ticket\n'+d.ticket.join(', ');
+}
+
+socket.on('numberCalled',n=>{
+ current.textContent='Current Number: '+n;
+});
+</script>
+</body>
+</html>
